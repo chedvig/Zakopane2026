@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>זאקופנה וקרקוב 2026 — טיול משפחתי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F0E1;
+    --paper:#FFFCF4;
+    --pine:#1F3A2E;
+    --pine-2:#2F5540;
+    --wood:#8B5A2B;
+    --sky:#3C7B8C;
+    --sun:#E29A3C;
+    --berry:#B8433C;
+    --ink:#2B2320;
+    --ink-soft:#5B5148;
+    --line: rgba(31,58,46,0.14);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Heebo',sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{
+    font-family:'Frank Ruhl Libre', serif;
+  }
+  a{color:var(--sky)}
+  img{max-width:100%}
+
+  /* ---------- decorative zigzag (parzenica-inspired) ---------- */
+  .zigzag{
+    height:14px;
+    width:100%;
+    background:
+      linear-gradient(135deg, var(--berry) 25%, transparent 25%) 0 0,
+      linear-gradient(-135deg, var(--berry) 25%, transparent 25%) 0 0;
+    background-size: 16px 16px;
+    background-repeat:repeat-x;
+    opacity:.85;
+  }
+  .zigzag.sun{
+    background:
+      linear-gradient(135deg, var(--sun) 25%, transparent 25%) 0 0,
+      linear-gradient(-135deg, var(--sun) 25%, transparent 25%) 0 0;
+    background-size:16px 16px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background: var(--pine);
+    color:#F6EFDD;
+    padding: 64px 20px 0;
+    overflow:hidden;
+    text-align:center;
+  }
+  .hero .eyebrow{
+    letter-spacing:.12em;
+    font-size:.8rem;
+    color:var(--sun);
+    text-transform:uppercase;
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.2rem);
+    margin:0 0 8px;
+    font-weight:900;
+    line-height:1.08;
+  }
+  .hero p.sub{
+    font-size:1.15rem;
+    color:#D9CFB4;
+    margin:0 0 28px;
+    font-weight:300;
+  }
+  .hero .dates{
+    display:inline-flex;
+    gap:10px;
+    align-items:center;
+    background:rgba(246,239,221,.08);
+    border:1px solid rgba(246,239,221,.25);
+    padding:8px 20px;
+    border-radius:999px;
+    font-size:.95rem;
+    margin-bottom:40px;
+  }
+  .mountains{
+    display:block;
+    width:100%;
+    height:auto;
+    margin-top:10px;
+  }
+
+  /* ---------- family badge strip ---------- */
+  .family-strip{
+    background:var(--paper);
+    padding:22px 20px;
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+    font-size:.92rem;
+    color:var(--ink-soft);
+  }
+  .family-strip span{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .family-strip b{color:var(--pine)}
+
+  /* ---------- container ---------- */
+  .wrap{max-width:920px; margin:0 auto; padding:0 20px;}
+
+  /* ---------- kosher tip banner ---------- */
+  .tip-banner{
+    background: #FBEFE0;
+    border: 1px solid #E9CFA4;
+    border-radius: var(--radius);
+    padding:18px 22px;
+    margin: 36px auto 10px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .tip-banner .icon{font-size:1.5rem; line-height:1}
+  .tip-banner strong{color:var(--berry)}
+
+  /* ---------- day list ---------- */
+  .days{margin: 44px auto 60px;}
+  details.day{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom:22px;
+    overflow:hidden;
+    box-shadow: 0 1px 2px rgba(31,58,46,.04);
+  }
+  details.day > summary{
+    list-style:none;
+    cursor:pointer;
+    padding:22px 24px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    position:relative;
+  }
+  details.day > summary::-webkit-details-marker{display:none}
+  .day-num{
+    flex:none;
+    width:54px;height:54px;
+    border-radius:50%;
+    background:var(--pine);
+    color:#F6EFDD;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Frank Ruhl Libre',serif;
+    font-weight:700;
+    font-size:1.3rem;
+  }
+  .day-heading{flex:1}
+  .day-heading .date{
+    font-size:.8rem;
+    color:var(--sun);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    font-weight:700;
+    margin-bottom:2px;
+  }
+  .day-heading h2{
+    margin:0;
+    font-size:1.35rem;
+    color:var(--pine);
+  }
+  .day-heading .subtitle{
+    font-size:.9rem;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .chevron{
+    flex:none;
+    width:26px;height:26px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transition: transform .25s ease;
+    color:var(--pine);
+    font-size:.8rem;
+  }
+  details[open] .chevron{transform:rotate(180deg)}
+
+  .day-body{padding: 4px 24px 28px;}
+
+  .stop{
+    display:flex;
+    gap:16px;
+    padding:16px 0;
+    border-top:1px dashed var(--line);
+  }
+  .stop:first-child{border-top:none}
+  .stop .time{
+    flex:none;
+    width:64px;
+    font-weight:700;
+    color:var(--wood);
+    font-size:.9rem;
+    padding-top:2px;
+  }
+  .stop .content h3{
+    margin:0 0 4px;
+    font-size:1.05rem;
+    color:var(--pine-2);
+  }
+  .stop .content p{margin:0 0 8px; color:var(--ink)}
+  .tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
+  .tag{
+    font-size:.72rem;
+    padding:3px 10px;
+    border-radius:999px;
+    background:rgba(60,123,140,.1);
+    color:var(--sky);
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .tag.kosher{background:rgba(184,67,60,.1); color:var(--berry)}
+  .tag.water{background:rgba(60,123,140,.12); color:var(--sky)}
+  .tag.kids{background:rgba(226,154,60,.16); color:#93601c}
+  .tag.hike{background:rgba(47,85,64,.12); color:var(--pine-2)}
+
+  .maplink{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:.82rem;
+    font-weight:600;
+    color:var(--sky);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+  }
+  .maplink:hover{border-bottom-color:var(--sky)}
+
+  .linkrow{display:flex; gap:16px; flex-wrap:wrap; margin-top:2px}
+  .sitelink{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:.82rem;
+    font-weight:600;
+    color:var(--berry);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+  }
+  .sitelink:hover{border-bottom-color:var(--berry)}
+
+  .day-route{
+    margin-top:14px;
+    text-align:center;
+  }
+  .btn-route{
+    display:inline-block;
+    background:var(--pine);
+    color:#F6EFDD !important;
+    padding:10px 22px;
+    border-radius:999px;
+    font-size:.85rem;
+    font-weight:600;
+    text-decoration:none;
+  }
+  .btn-route:hover{background:var(--pine-2)}
+
+  .note{
+    margin-top:16px;
+    background:#F1F5F1;
+    border-inline-start:3px solid var(--pine-2);
+    padding:10px 14px;
+    font-size:.88rem;
+    color:var(--ink-soft);
+    border-radius:0 8px 8px 0;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--pine);
+    color:#D9CFB4;
+    text-align:center;
+    padding:46px 20px 40px;
+  }
+  footer .display{
+    color:#F6EFDD;
+    font-size:1.6rem;
+    margin-bottom:10px;
+  }
+  footer p{max-width:480px; margin:0 auto; font-size:.95rem}
+
+  @media (max-width: 560px){
+    .hero{padding:44px 16px 0}
+    details.day > summary{padding:18px 16px}
+    .day-body{padding:0 16px 22px}
+    .stop{flex-direction:column; gap:4px}
+    .stop .time{width:auto}
+    .family-strip{gap:16px; font-size:.85rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">טיול משפחתי · פולין וסלובקיה</div>
+  <h1>זאקופנה וקרקוב</h1>
+  <p class="sub">חמישה ימים בהרי הטטרה, לפי הקצב של הילדים</p>
+  <div class="dates">🗓️ 26–30 ביולי 2026 · 👨‍👩‍👧‍👦 עם ילדים בני 4 ו-6</div>
+  <svg class="mountains" viewBox="0 0 1200 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="0,160 0,110 150,40 260,90 380,20 520,100 620,55 760,120 900,45 1040,105 1150,60 1200,95 1200,160" fill="#2F5540"/>
+    <polygon points="0,160 0,135 180,80 320,125 460,70 600,130 760,85 900,140 1040,90 1200,130 1200,160" fill="#1a3126"/>
+  </svg>
+</div>
+
+<div class="zigzag"></div>
+
+<div class="family-strip">
+  <span>🥪 <b>כשר:</b> פיקניקים לאורך כל הדרך</span>
+  <span>🚐 <b>רכב שכור</b> מקרקוב</span>
+  <span>✈️ <b>טיסה חוזרת:</b> LO2111, 30.7, 23:55</span>
+</div>
+
+<div class="wrap">
+
+  <div class="days">
+
+    <!-- DAY 1 -->
+    <details class="day" open>
+      <summary>
+        <div class="day-num">1</div>
+        <div class="day-heading">
+          <div class="date">ראשון · 26.7</div>
+          <h2>נחיתה, זאקופנה וגובלובקה</h2>
+          <div class="subtitle">פארק עירוני, פוניקולר ופארק חבלים על ההר</div>
+        </div>
+        <div class="chevron">▾</div>
+      </summary>
+      <div class="day-body">
+
+        <div class="stop">
+          <div class="time">08:30</div>
+          <div class="content">
+            <h3>נחיתה בקרקוב</h3>
+            <p>איסוף הרכב השכור ונסיעה דרומה לכיוון זאקופנה (כשעה וחצי נסיעה).</p>
+            <div class="tags"><span class="tag hike">נסיעה</span><span class="tag water">✈️ LO2112</span></div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="time">צהריים</div>
+          <div class="content">
+            <h3>פיקניק ב-Równia Krupowa</h3>
+            <p>מדשאות רחבות במרכז זאקופנה, מול נוף ההרים — מושלם לפיקניק כשר ראשון ולשחרר קצת אנרגיה אחרי הטיסה.</p>
+            <div class="tags"><span class="tag kosher">פיקניק כשר</span><span class="tag kids">מתאים לילדים</span></div>
+            <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=R%C3%B3wnia+Krupowa+Zakopane" target="_blank">📍 פתיחת מיקום במפה</a>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="time">אחה"צ</div>
+          <div class="content">
+            <h3>הר גובלובקה (Gubałówka)</h3>
+            <p>עולים בפוניקולר (רכבל קרונית) אל הפסגה. שם מחכים פארק חבלים מותאם לילדים ומגלשת הרים (Zjeżdżalnia Grawitacyjna) חווייתית.</p>
+            <div class="tags"><span class="tag kids">פארק חבלים</span><span class="tag kids">מגלשה</span></div>
+            <div class="linkrow">
+              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Guba%C5%82%C3%B3wka+PKL+Stacja+Dolna" target="_blank">📍 תחנת הפוניקולר במפה</a>
+              <a class="sitelink" href="https://www.pkl.pl/gubalowka/gubalowka.html" target="_blank">🎫 אתר הפוניקולר וכרטיסים</a>
+              <a class="sitelink" href="https://park-przygody-gubalowka.pl/" target="_blank">🎫 אתר פארק החבלים</a>
+            </div>
+            <div class="note">🕐 שעות פתיחה: בחודשי הקיץ הפארק פתוח 10:00–18:00.</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="time">ערב</div>
+          <div class="content">
+            <h3>מדרחוב קרופובקי</h3>
+            <p>טיול רגלי קליל ברחוב התוסס והמרכזי של זאקופנה — דוכנים, אוסקיפקי (הגבינה המקומית) ואווירת הרים.</p>
+            <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Krup%C3%B3wki+Zakopane" target="_blank">📍 קרופובקי במפה</a>
+          </div>
+        </div>
+
+        <div class="day-route">
+          <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&origin=Mi%C4%99dzynarodowy+Port+Lotniczy+im.+Jana+Paw%C5%82a+II+Krak%C3%B3w-Balice&destination=Guba%C5%82%C3%B3wka+PKL+-+Stacja+Dolna" target="_blank">🧭 מסלול הניווט המלא ליום 1</a>
+        </div>
+      </div>
+    </details>
+
+    <!-- DAY 2 -->
+    <details class="day">
+      <summary>
+        <div class="day-num">2</div>
+        <div class="day-heading">
+          <div class="date">שני · 27.7</div>
+          <h2>הרפתקה בבכלדקה ושייט בדונאייץ</h2>
+          <div class="subtitle">פארק יער בסלובקיה, שביל צמרות ושייט רפסודות בקניון הנהר</div>
+        </div>
+        <div class="chevron">▾</div>
+      </summary>
+      <div class="day-body">
+
+        <div class="stop">
+          <div class="time">בוקר</div>
+          <div class="content">
+            <h3>Bachledka — ממלכת היער</h3>
+            <p>נסיעה קצרה לסלובקיה, עלייה ברכבל (Gondola) ישירות לפסגה. שם, בכרטיס משולב אחד: פארק משחקי עץ ענק ביער עם טרמפולינות, מגלשות ומתקני טיפוס — ושביל צמרות עצים פנורמי (Treetop Walk) עם רשת הליכה מאובטחת מעל התהום.</p>
+            <div class="tags"><span class="tag kids">פארק יער</span><span class="tag hike">שביל צמרות</span></div>
+            <div class="linkrow">
+              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Bachledka+Ski+%26+Sun" target="_blank">📍 תחנת הרכבל במפה</a>
+              <a class="sitelink" href="https://bachledka.sk/" target="_blank">🎫 אתר Bachledka וכרטיסים</a>
+            </div>
+            <div class="note">🥪 במתחם המון פינות מוצלות וספסלים — מקום נהדר לפיקניק כשר מהבית.</div>
+            <div class="note">🕐 שעות פתיחה: כל יום 9:00–18:00.</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="time">אחה"צ</div>
+          <div class="content">
+            <h3>שייט רפסודות ב-Pltníctvo Červený Kláštor</h3>
+            <p>נסיעה ל-Červený Kláštor שבגבול הסלובקי-פולני, לשייט מסורתי ברפסודות עץ לאורך קניון נהר הדונאייץ — חוויה נופית ורגועה שמתאימה מצוין לילדים.</p>
+            <div class="tags"><span class="tag water">שייט ברפסודות</span><span class="tag kids">מתאים לילדים</span></div>
+            <div class="linkrow">
+              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Pltn%C3%ADctvo+%C4%8Cerven%C3%BD+Kl%C3%A1%C5%A1tor" target="_blank">📍 תחנת השייט במפה</a>
+              <a class="sitelink" href="https://www.pltnictvo.eu/" target="_blank">🎫 אתר השייט וכרטיסים</a>
+            </div>
+            <div class="note">🕐 שעות פתיחה: כל יום 8:00–18:00.</div>
+          </div>
+        </div>
+
+        <div class="day-route">
+          <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&origin=Zakopane&destination=Pltn%C3%ADctvo+%C4%8Cerven%C3%BD+Kl%C3%A1%C5%A1tor&waypoints=Treetop+Walk+Bachledka" target="_blank">🧭 מסלול הניווט המלא ליום 2</a>
+        </div>
+      </div>
+    </details>
+
+    <!-- DAY 3 -->
+    <details class="day">
+      <summary>
+        <div class="day-num">3</div>
+        <div class="day-heading">
+          <div class="date">שלישי · 28.7</div>
+          <h2>מורסקיה אוקו ותרמה בניה</h2>
+          <div class="subtitle">האגם המרהיב ביותר בטטרה + מרחצאות חמים לסיום</div>
+        </div>
+        <div class="chevron">▾</div>
+      </summary>
+      <div class="day-body">
+
+        <div class="note" style="margin-bottom:14px">⚠️ חובה להזמין חניה מראש באינטרנט לחניון Palenica Białczańska — זה יום שדורש יציאה מוקדמת.</div>
+
+        <div class="stop">
+          <div class="time">בוקר</div>
+          <div class="content">
+            <h3>מורסקיה אוקו (Morskie Oko)</h3>
+            <p>מהחניון עולים ויורדים בכרכרות סוסים לכיוון האגם. מהתחנה האחרונה של הכרכרות נותרת הליכה קלה של כ-20 דקות עד למים הצלולים והמרהיבים.</p>
+            <div class="tags"><span class="tag hike">כרכרות + הליכה קלה</span><span class="tag kosher">פיקניק כשר</span></div>
+            <div class="linkrow">
+              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Morskie+Oko" target="_blank">📍 מורסקיה אוקו במפה</a>
+              <a class="sitelink" href="https://tpn.gov.pl/parkingi-morskie-oko" target="_blank">🎫 הזמנת חניה מראש (TPN)</a>
+            </div>
+            <div class="note">🥪 פיקניק כשר מהפנט מסביב לאגם, מול המים וההרים הנישאים.</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="time">אחה"צ-ערב</div>
+          <div class="content">
+            <h3>Terma Bania</h3>
+            <p>מרחצאות חמים בביאלקה טטרזנסקה — מתחם מים ענק וחמים עם מגלשות, בריכות גלים ואזורי משחק ייעודיים לילדים. סגירה מושלמת ומרגיעה ליום מאתגר.</p>
+            <div class="tags"><span class="tag water">בריכות מים חמים</span><span class="tag kids">מתאים לילדים</span></div>
+            <div class="linkrow">
+              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Terma+Bania+Bia%C5%82ka+Tatrza%C5%84ska" target="_blank">📍 Terma Bania במפה</a>
+              <a class="sitelink" href="https://www.termabania.pl/kup-bilet" target="_blank">🎫 אתר Terma Bania וכרטיסים</a>
+            </div>
+            <div class="note">🕐 שעות פתיחה: כל יום 9:00–22:00.</div>
+          </div>
+        </div>
+
+        <div class="day-route">
+          <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&origin=Zakopane&destination=Terma+Bania&waypoints=Morskie+Oko" target="_blank">🧭 מסלול הניווט המלא ליום 3</a>
+        </div>
+      </div>
+    </details>
+
+    <!-- DAY 4 -->
+    <details class="day">
+      <summary>
+        <div class="day-num">4</div>
+        <div class="day-heading">
+          <div class="date">רביעי · 29.7</div>
+          <h2>עמק סטרוז'יסקה, טירת ניידזיצה ומגלשות הרים</h2>
+          <div class="subtitle">טבע קליל בבוקר, טירה מהמאה ה-14 בצהריים, אדרנלין אחה"צ</div>
+        </div>
+        <div class="chevron">▾</div>
+      </summary>
+      <div class="day-body">
+
+        <div class="stop">
+          <div class="time">09:00</div>
+          <div class="content">
+            <h3>עמק סטרוז'יסקה (Dolina Strążyska)</h3>
+            <p>יציאה מהדירה לסיור רגלי קל ומוצל לצד נחל זורם, כ-2 ק"מ לכל כיוון בהליכה נינוחה ושטוחה. מסתיים בקרחת יער פתוחה ויפהפייה עם שולחנות עץ מול מצוק ההר — מקום אידיאלי לפיקניק.</p>
+            <div class="tags"><span class="tag hike">2 ק"מ, קל ושטוח</span><span class="tag kosher">פיקניק כשר</span></div>
+            <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Parking+Dolina+Str%C4%85%C5%BCyska" target="_blank">📍 חניון עמק סטרוז'יסקה במפה</a>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="time">12:30</div>
+          <div class="content">
+            <h3>טירת ניידזיצה (Zamek Dunajec w Niedzicy)</h3>
+            <p>נסיעה קצרה (כ-50 דקות) אל טירה גותית ציורית ומרשימה מהמאה ה-14, החולשת על אגם צ'ורשטין. סיור בחדרי הטירה, תצוגת כלי נשק ואולמות עתיקים, ותצפית מרהיבה על האגם והסכר מהחומות העליונות — כולל אגדת אוצר האינקה המפורסמת של הטירה.</p>
+            <div class="tags"><span class="tag kids">סיור טירה</span><span class="tag hike">תצפית על האגם</span></div>
+            <div class="linkrow">
+              <a class="maplink" href="https://maps.google.com/?cid=3442297998720100877" target="_blank">📍 טירת ניידזיצה במפה</a>
+              <a class="sitelink" href="https://zamekniedzica.pl/museums-opening-hours-and-ticket-prices.html" target="_blank">🎫 כרטיסים לטירה</a>
+            </div>
+            <div class="note">🕐 שעות פתיחה: 1 במאי – 30 בספטמבר, כל יום 9:00–19:00. הקופה פתוחה עד 18:20, כניסה מודרכת אחרונה ב-18:00, כניסה עצמאית מודרכת עד 18:20.</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="time">15:30</div>
+          <div class="content">
+            <h3>מגלשות הרים בקלושקובצה</h3>
+            <p>נסיעה קצרה (כ-10–15 דקות) מסביב לאגם, למגלשות ההרים המהירות (Czorsztyn-Ski Kluszkowce) — רכיבה משותפת של הורים וילדים במזחלות מהירות במורד ההר, מול נוף האגם.</p>
+            <div class="tags"><span class="tag kids">מגלשת הרים</span></div>
+            <div class="linkrow">
+              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Czorsztyn-Ski+Kluszkowce" target="_blank">📍 מגלשות הרים במפה</a>
+              <a class="sitelink" href="https://www.czorsztyn-ski.com.pl/atrakcje-letnie/tor-saneczkowy" target="_blank">🎫 אתר מגלשות ההרים</a>
+            </div>
+            <div class="note">🕐 שעות פתיחה: כל יום 10:00–18:00.</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="time">ערב</div>
+          <div class="content">
+            <h3>חזרה לזאקופנה</h3>
+            <p>נסיעה חזרה לדירה בזאקופנה לסיום יום מלא בטבע, היסטוריה ואדרנלין.</p>
+          </div>
+        </div>
+
+        <div class="day-route">
+          <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&origin=STACJA+NOSAL+Apartamenty,+Droga+Oswalda+Balzera+28,+34-500+Zakopane&destination=Czorsztyn-Ski+Kluszkowce&waypoints=Parking+Dolina+Str%C4%85%C5%BCyska%7CZamek+Dunajec+w+Niedzicy" target="_blank">🧭 מסלול הניווט המלא ליום 4</a>
+        </div>
+      </div>
+    </details>
+
+    <!-- DAY 5 -->
+    <details class="day">
+      <summary>
+        <div class="day-num">5</div>
+        <div class="day-heading">
+          <div class="date">חמישי · 30.7</div>
+          <h2>עיר העכברים, מיני-זו, קרקוב וטיסה חזרה</h2>
+          <div class="subtitle">אטרקציה קסומה וחיות ללטף בזאקופנה, שופינג בקניון וטיסת חצות</div>
+        </div>
+        <div class="chevron">▾</div>
+      </summary>
+      <div class="day-body">
+
+        <div class="stop">
+          <div class="time">10:00</div>
+          <div class="content">
+            <h3>עיר העכברים (Myszogród)</h3>
+            <p>מתחם מקורה קסום במדרחוב קרופובקי עם מאות עכברים קטנים המתרוצצים בין כפרים מיניאטוריים ורכבות קטנות.</p>
+            <div class="tags"><span class="tag kids">אטרקציה מקורה</span></div>
+            <div class="linkrow">
+              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Myszogr%C3%B3d+Zakopane" target="_blank">📍 עיר העכברים במפה</a>
+              <a class="sitelink" href="https://zakoatrakcje.pl/en/atrakcja/mousehouse/" target="_blank">🎫 כרטיסים למישוגרוד</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="time">11:00</div>
+          <div class="content">
+            <h3>Tatrzańskie Mini Zoo</h3>
+            <p>ביקור קליל ואינטראקטיבי בגן החיות הקטן — הזדמנות מצוינת לילדים להאכיל וללטף אלפקות, עזים וארנבים, לפני שיוצאים לדרך.</p>
+            <div class="tags"><span class="tag kids">האכלת בעלי חיים</span></div>
+            <div class="linkrow">
+              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Tatrza%C5%84skie+Mini+Zoo" target="_blank">📍 גן החיות במפה</a>
+              <a class="sitelink" href="https://www.zakopane.pl/en/tourist-area/tourism/tourist-attractions/mini-zoo" target="_blank">🎫 אתר גן החיות</a>
+            </div>
+            <div class="note">🕐 שעות פתיחה: 9:00–17:00.</div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="time">12:30</div>
+          <div class="content">
+            <h3>פיקניק אחרון ונסיעה לקרקוב</h3>
+            <p>פיקניק צהריים כשר אחרון בזאקופנה, איסוף המזוודות ונסיעה לכיוון קרקוב.</p>
+            <div class="tags"><span class="tag kosher">פיקניק כשר</span></div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="time">15:00</div>
+          <div class="content">
+            <h3>Galeria Krakowska</h3>
+            <p>קניון גדול במרכז קרקוב — זמן שופינג חופשי ורגוע להורים, ובמקביל: משחקיית ג'ימבורי בתוך הקניון (Sala Zabaw Kulkowo), או מרכז המדע והחושים WOMAI, דקה הליכה מהקניון, עם חול קסמים אינטראקטיבי ומיצגי אור.</p>
+            <div class="tags"><span class="tag kids">משחקייה</span></div>
+            <div class="linkrow">
+              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Galeria+Krakowska" target="_blank">📍 הקניון במפה</a>
+              <a class="sitelink" href="https://www.galeriakrakowska.pl/" target="_blank">🎫 אתר הקניון</a>
+              <a class="sitelink" href="https://kulkowo.com/krakow/" target="_blank">🎫 משחקיית Kulkowo</a>
+              <a class="sitelink" href="https://womai.pl/" target="_blank">🎫 מרכז WOMAI וכרטיסים</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="stop">
+          <div class="time">20:30</div>
+          <div class="content">
+            <h3>שדה התעופה קרקוב</h3>
+            <p>נסיעה קצרה לשדה התעופה, החזרת הרכב השכור וצ'ק-אין לטיסת החצות (23:55).</p>
+            <div class="tags"><span class="tag water">✈️ LO2111</span></div>
+            <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Krak%C3%B3w+Balice+Airport" target="_blank">📍 שדה התעופה במפה</a>
+          </div>
+        </div>
+
+        <div class="day-route">
+          <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&origin=Zakopane&destination=Mi%C4%99dzynarodowy+Port+Lotniczy+im.+Jana+Paw%C5%82a+II+Krak%C3%B3w-Balice&waypoints=Galeria+Krakowska" target="_blank">🧭 מסלול הניווט המלא ליום 5</a>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</div>
+
+<div class="zigzag sun"></div>
+
+<footer>
+  <div class="display">נסיעה טובה! 🏔️</div>
+  <p>שתהיה לכם נסיעה משפחתית מופלאה ומלאת חוויות בהרי הטטרה — עם הרבה טבע, מים, ופיקניקים כשרים בדרך.</p>
+</footer>
+
+</body>
+</html>
