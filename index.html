@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>זאקופנה וקרקוב 2026 — טיול משפחתי</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Heebo:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
   :root{
     --bg:#F6F0E1;
@@ -81,8 +82,15 @@
   .hero p.sub{
     font-size:1.15rem;
     color:#D9CFB4;
-    margin:0 0 28px;
+    margin:0 0 8px;
     font-weight:300;
+  }
+  .hero p.family{
+    font-family:'Frank Ruhl Libre', serif;
+    font-size:1.1rem;
+    color:var(--sun);
+    margin:0 0 28px;
+    font-weight:700;
   }
   .hero .dates{
     display:inline-flex;
@@ -203,26 +211,40 @@
   .day-body{padding: 4px 24px 28px;}
 
   .stop{
-    display:flex;
-    gap:16px;
-    padding:16px 0;
     border-top:1px dashed var(--line);
   }
   .stop:first-child{border-top:none}
+  .stop > summary.stop-summary{
+    list-style:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 2px;
+  }
+  .stop > summary.stop-summary::-webkit-details-marker{display:none}
   .stop .time{
     flex:none;
     width:64px;
     font-weight:700;
     color:var(--wood);
     font-size:.9rem;
-    padding-top:2px;
   }
-  .stop .content h3{
-    margin:0 0 4px;
+  .stop-title{
+    flex:1;
+    font-family:'Frank Ruhl Libre', serif;
     font-size:1.05rem;
     color:var(--pine-2);
   }
-  .stop .content p{margin:0 0 8px; color:var(--ink)}
+  .stop-chevron{
+    flex:none;
+    color:var(--pine-2);
+    font-size:.9rem;
+    transition:transform .25s ease;
+  }
+  .stop[open] .stop-chevron{transform:rotate(180deg)}
+  .stop-body{padding:0 2px 18px 82px;}
+  .stop-body p{margin:0 0 8px; color:var(--ink)}
   .tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
   .tag{
     font-size:.72rem;
@@ -307,350 +329,263 @@
     .hero{padding:44px 16px 0}
     details.day > summary{padding:18px 16px}
     .day-body{padding:0 16px 22px}
-    .stop{flex-direction:column; gap:4px}
+    .stop-body{padding-right:0; padding-left:0}
     .stop .time{width:auto}
     .family-strip{gap:16px; font-size:.85rem}
   }
 </style>
 </head>
 <body>
-
 <div class="hero">
-  <div class="eyebrow">טיול משפחתי · פולין וסלובקיה</div>
-  <h1>זאקופנה וקרקוב</h1>
-  <p class="sub">חמישה ימים בהרי הטטרה, לפי הקצב של הילדים</p>
-  <div class="dates">🗓️ 26–30 ביולי 2026 · 👨‍👩‍👧‍👦 עם ילדים בני 4 ו-6</div>
-  <svg class="mountains" viewBox="0 0 1200 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <polygon points="0,160 0,110 150,40 260,90 380,20 520,100 620,55 760,120 900,45 1040,105 1150,60 1200,95 1200,160" fill="#2F5540"/>
-    <polygon points="0,160 0,135 180,80 320,125 460,70 600,130 760,85 900,140 1040,90 1200,130 1200,160" fill="#1a3126"/>
-  </svg>
+<div class="eyebrow">טיול משפחתי · פולין וסלובקיה</div>
+<h1>זאקופנה וקרקוב</h1>
+<p class="sub">חמישה ימים בהרי הטטרה, לפי הקצב של הילדים</p>
+<p class="family">משפחת גנז החמודה 💚</p>
+<div class="dates">🗓️ 26–30 ביולי 2026 · 👨‍👩‍👧‍👦 עם ילדים בני 4 ו-6</div>
+<svg class="mountains" preserveAspectRatio="none" viewBox="0 0 1200 160" xmlns="http://www.w3.org/2000/svg">
+<polygon fill="#2F5540" points="0,160 0,110 150,40 260,90 380,20 520,100 620,55 760,120 900,45 1040,105 1150,60 1200,95 1200,160"></polygon>
+<polygon fill="#1a3126" points="0,160 0,135 180,80 320,125 460,70 600,130 760,85 900,140 1040,90 1200,130 1200,160"></polygon>
+</svg>
 </div>
-
 <div class="zigzag"></div>
-
 <div class="family-strip">
-  <span>🥪 <b>כשר:</b> פיקניקים לאורך כל הדרך</span>
-  <span>🚐 <b>רכב שכור</b> מקרקוב</span>
-  <span>✈️ <b>טיסה חוזרת:</b> LO2111, 30.7, 23:55</span>
+<span>🥪 <b>כשר:</b> פיקניקים לאורך כל הדרך</span>
+<span>🚐 <b>רכב שכור</b> מקרקוב</span>
+<span>✈️ <b>טיסה חוזרת:</b> LO2111, 30.7, 23:55</span>
 </div>
-
 <div class="wrap">
-
-  <div class="days">
-
-    <!-- DAY 1 -->
-    <details class="day" open>
-      <summary>
-        <div class="day-num">1</div>
-        <div class="day-heading">
-          <div class="date">ראשון · 26.7</div>
-          <h2>נחיתה, זאקופנה וגובלובקה</h2>
-          <div class="subtitle">פארק עירוני, פוניקולר ופארק חבלים על ההר</div>
-        </div>
-        <div class="chevron">▾</div>
-      </summary>
-      <div class="day-body">
-
-        <div class="stop">
-          <div class="time">08:30</div>
-          <div class="content">
-            <h3>נחיתה בקרקוב</h3>
-            <p>איסוף הרכב השכור ונסיעה דרומה לכיוון זאקופנה (כשעה וחצי נסיעה).</p>
-            <div class="tags"><span class="tag hike">נסיעה</span><span class="tag water">✈️ LO2112</span></div>
-          </div>
-        </div>
-
-        <div class="stop">
-          <div class="time">צהריים</div>
-          <div class="content">
-            <h3>פיקניק ב-Równia Krupowa</h3>
-            <p>מדשאות רחבות במרכז זאקופנה, מול נוף ההרים — מושלם לפיקניק כשר ראשון ולשחרר קצת אנרגיה אחרי הטיסה.</p>
-            <div class="tags"><span class="tag kosher">פיקניק כשר</span><span class="tag kids">מתאים לילדים</span></div>
-            <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=R%C3%B3wnia+Krupowa+Zakopane" target="_blank">📍 פתיחת מיקום במפה</a>
-          </div>
-        </div>
-
-        <div class="stop">
-          <div class="time">אחה"צ</div>
-          <div class="content">
-            <h3>הר גובלובקה (Gubałówka)</h3>
-            <p>עולים בפוניקולר (רכבל קרונית) אל הפסגה. שם מחכים פארק חבלים מותאם לילדים ומגלשת הרים (Zjeżdżalnia Grawitacyjna) חווייתית.</p>
-            <div class="tags"><span class="tag kids">פארק חבלים</span><span class="tag kids">מגלשה</span></div>
-            <div class="linkrow">
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Guba%C5%82%C3%B3wka+PKL+Stacja+Dolna" target="_blank">📍 תחנת הפוניקולר במפה</a>
-              <a class="sitelink" href="https://www.pkl.pl/gubalowka/gubalowka.html" target="_blank">🎫 אתר הפוניקולר וכרטיסים</a>
-              <a class="sitelink" href="https://park-przygody-gubalowka.pl/" target="_blank">🎫 אתר פארק החבלים</a>
-            </div>
-            <div class="note">🕐 שעות פתיחה: בחודשי הקיץ הפארק פתוח 10:00–18:00.</div>
-          </div>
-        </div>
-
-        <div class="stop">
-          <div class="time">ערב</div>
-          <div class="content">
-            <h3>מדרחוב קרופובקי</h3>
-            <p>טיול רגלי קליל ברחוב התוסס והמרכזי של זאקופנה — דוכנים, אוסקיפקי (הגבינה המקומית) ואווירת הרים.</p>
-            <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Krup%C3%B3wki+Zakopane" target="_blank">📍 קרופובקי במפה</a>
-          </div>
-        </div>
-
-        <div class="day-route">
-          <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&origin=Mi%C4%99dzynarodowy+Port+Lotniczy+im.+Jana+Paw%C5%82a+II+Krak%C3%B3w-Balice&destination=Guba%C5%82%C3%B3wka+PKL+-+Stacja+Dolna" target="_blank">🧭 מסלול הניווט המלא ליום 1</a>
-        </div>
-      </div>
-    </details>
-
-    <!-- DAY 2 -->
-    <details class="day">
-      <summary>
-        <div class="day-num">2</div>
-        <div class="day-heading">
-          <div class="date">שני · 27.7</div>
-          <h2>הרפתקה בבכלדקה ושייט בדונאייץ</h2>
-          <div class="subtitle">פארק יער בסלובקיה, שביל צמרות ושייט רפסודות בקניון הנהר</div>
-        </div>
-        <div class="chevron">▾</div>
-      </summary>
-      <div class="day-body">
-
-        <div class="stop">
-          <div class="time">בוקר</div>
-          <div class="content">
-            <h3>Bachledka — ממלכת היער</h3>
-            <p>נסיעה קצרה לסלובקיה, עלייה ברכבל (Gondola) ישירות לפסגה. שם, בכרטיס משולב אחד: פארק משחקי עץ ענק ביער עם טרמפולינות, מגלשות ומתקני טיפוס — ושביל צמרות עצים פנורמי (Treetop Walk) עם רשת הליכה מאובטחת מעל התהום.</p>
-            <div class="tags"><span class="tag kids">פארק יער</span><span class="tag hike">שביל צמרות</span></div>
-            <div class="linkrow">
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Bachledka+Ski+%26+Sun" target="_blank">📍 תחנת הרכבל במפה</a>
-              <a class="sitelink" href="https://bachledka.sk/" target="_blank">🎫 אתר Bachledka וכרטיסים</a>
-            </div>
-            <div class="note">🥪 במתחם המון פינות מוצלות וספסלים — מקום נהדר לפיקניק כשר מהבית.</div>
-            <div class="note">🕐 שעות פתיחה: כל יום 9:00–18:00.</div>
-          </div>
-        </div>
-
-        <div class="stop">
-          <div class="time">אחה"צ</div>
-          <div class="content">
-            <h3>שייט רפסודות ב-Pltníctvo Červený Kláštor</h3>
-            <p>נסיעה ל-Červený Kláštor שבגבול הסלובקי-פולני, לשייט מסורתי ברפסודות עץ לאורך קניון נהר הדונאייץ — חוויה נופית ורגועה שמתאימה מצוין לילדים.</p>
-            <div class="tags"><span class="tag water">שייט ברפסודות</span><span class="tag kids">מתאים לילדים</span></div>
-            <div class="linkrow">
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Pltn%C3%ADctvo+%C4%8Cerven%C3%BD+Kl%C3%A1%C5%A1tor" target="_blank">📍 תחנת השייט במפה</a>
-              <a class="sitelink" href="https://www.pltnictvo.eu/" target="_blank">🎫 אתר השייט וכרטיסים</a>
-            </div>
-            <div class="note">🕐 שעות פתיחה: כל יום 8:00–18:00.</div>
-          </div>
-        </div>
-
-        <div class="day-route">
-          <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&origin=Zakopane&destination=Pltn%C3%ADctvo+%C4%8Cerven%C3%BD+Kl%C3%A1%C5%A1tor&waypoints=Treetop+Walk+Bachledka" target="_blank">🧭 מסלול הניווט המלא ליום 2</a>
-        </div>
-      </div>
-    </details>
-
-    <!-- DAY 3 -->
-    <details class="day">
-      <summary>
-        <div class="day-num">3</div>
-        <div class="day-heading">
-          <div class="date">שלישי · 28.7</div>
-          <h2>מורסקיה אוקו ותרמה בניה</h2>
-          <div class="subtitle">האגם המרהיב ביותר בטטרה + מרחצאות חמים לסיום</div>
-        </div>
-        <div class="chevron">▾</div>
-      </summary>
-      <div class="day-body">
-
-        <div class="note" style="margin-bottom:14px">⚠️ חובה להזמין חניה מראש באינטרנט לחניון Palenica Białczańska — זה יום שדורש יציאה מוקדמת.</div>
-
-        <div class="stop">
-          <div class="time">בוקר</div>
-          <div class="content">
-            <h3>מורסקיה אוקו (Morskie Oko)</h3>
-            <p>מהחניון עולים ויורדים בכרכרות סוסים לכיוון האגם. מהתחנה האחרונה של הכרכרות נותרת הליכה קלה של כ-20 דקות עד למים הצלולים והמרהיבים.</p>
-            <div class="tags"><span class="tag hike">כרכרות + הליכה קלה</span><span class="tag kosher">פיקניק כשר</span></div>
-            <div class="linkrow">
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Morskie+Oko" target="_blank">📍 מורסקיה אוקו במפה</a>
-              <a class="sitelink" href="https://tpn.gov.pl/parkingi-morskie-oko" target="_blank">🎫 הזמנת חניה מראש (TPN)</a>
-            </div>
-            <div class="note">🥪 פיקניק כשר מהפנט מסביב לאגם, מול המים וההרים הנישאים.</div>
-          </div>
-        </div>
-
-        <div class="stop">
-          <div class="time">אחה"צ-ערב</div>
-          <div class="content">
-            <h3>Terma Bania</h3>
-            <p>מרחצאות חמים בביאלקה טטרזנסקה — מתחם מים ענק וחמים עם מגלשות, בריכות גלים ואזורי משחק ייעודיים לילדים. סגירה מושלמת ומרגיעה ליום מאתגר.</p>
-            <div class="tags"><span class="tag water">בריכות מים חמים</span><span class="tag kids">מתאים לילדים</span></div>
-            <div class="linkrow">
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Terma+Bania+Bia%C5%82ka+Tatrza%C5%84ska" target="_blank">📍 Terma Bania במפה</a>
-              <a class="sitelink" href="https://www.termabania.pl/kup-bilet" target="_blank">🎫 אתר Terma Bania וכרטיסים</a>
-            </div>
-            <div class="note">🕐 שעות פתיחה: כל יום 9:00–22:00.</div>
-          </div>
-        </div>
-
-        <div class="day-route">
-          <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&origin=Zakopane&destination=Terma+Bania&waypoints=Morskie+Oko" target="_blank">🧭 מסלול הניווט המלא ליום 3</a>
-        </div>
-      </div>
-    </details>
-
-    <!-- DAY 4 -->
-    <details class="day">
-      <summary>
-        <div class="day-num">4</div>
-        <div class="day-heading">
-          <div class="date">רביעי · 29.7</div>
-          <h2>עמק סטרוז'יסקה, טירת ניידזיצה ומגלשות הרים</h2>
-          <div class="subtitle">טבע קליל בבוקר, טירה מהמאה ה-14 בצהריים, אדרנלין אחה"צ</div>
-        </div>
-        <div class="chevron">▾</div>
-      </summary>
-      <div class="day-body">
-
-        <div class="stop">
-          <div class="time">09:00</div>
-          <div class="content">
-            <h3>עמק סטרוז'יסקה (Dolina Strążyska)</h3>
-            <p>יציאה מהדירה לסיור רגלי קל ומוצל לצד נחל זורם, כ-2 ק"מ לכל כיוון בהליכה נינוחה ושטוחה. מסתיים בקרחת יער פתוחה ויפהפייה עם שולחנות עץ מול מצוק ההר — מקום אידיאלי לפיקניק.</p>
-            <div class="tags"><span class="tag hike">2 ק"מ, קל ושטוח</span><span class="tag kosher">פיקניק כשר</span></div>
-            <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Parking+Dolina+Str%C4%85%C5%BCyska" target="_blank">📍 חניון עמק סטרוז'יסקה במפה</a>
-          </div>
-        </div>
-
-        <div class="stop">
-          <div class="time">12:30</div>
-          <div class="content">
-            <h3>טירת ניידזיצה (Zamek Dunajec w Niedzicy)</h3>
-            <p>נסיעה קצרה (כ-50 דקות) אל טירה גותית ציורית ומרשימה מהמאה ה-14, החולשת על אגם צ'ורשטין. סיור בחדרי הטירה, תצוגת כלי נשק ואולמות עתיקים, ותצפית מרהיבה על האגם והסכר מהחומות העליונות — כולל אגדת אוצר האינקה המפורסמת של הטירה.</p>
-            <div class="tags"><span class="tag kids">סיור טירה</span><span class="tag hike">תצפית על האגם</span></div>
-            <div class="linkrow">
-              <a class="maplink" href="https://maps.google.com/?cid=3442297998720100877" target="_blank">📍 טירת ניידזיצה במפה</a>
-              <a class="sitelink" href="https://zamekniedzica.pl/museums-opening-hours-and-ticket-prices.html" target="_blank">🎫 כרטיסים לטירה</a>
-            </div>
-            <div class="note">🕐 שעות פתיחה: 1 במאי – 30 בספטמבר, כל יום 9:00–19:00. הקופה פתוחה עד 18:20, כניסה מודרכת אחרונה ב-18:00, כניסה עצמאית מודרכת עד 18:20.</div>
-          </div>
-        </div>
-
-        <div class="stop">
-          <div class="time">15:30</div>
-          <div class="content">
-            <h3>מגלשות הרים בקלושקובצה</h3>
-            <p>נסיעה קצרה (כ-10–15 דקות) מסביב לאגם, למגלשות ההרים המהירות (Czorsztyn-Ski Kluszkowce) — רכיבה משותפת של הורים וילדים במזחלות מהירות במורד ההר, מול נוף האגם.</p>
-            <div class="tags"><span class="tag kids">מגלשת הרים</span></div>
-            <div class="linkrow">
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Czorsztyn-Ski+Kluszkowce" target="_blank">📍 מגלשות הרים במפה</a>
-              <a class="sitelink" href="https://www.czorsztyn-ski.com.pl/atrakcje-letnie/tor-saneczkowy" target="_blank">🎫 אתר מגלשות ההרים</a>
-            </div>
-            <div class="note">🕐 שעות פתיחה: כל יום 10:00–18:00.</div>
-          </div>
-        </div>
-
-        <div class="stop">
-          <div class="time">ערב</div>
-          <div class="content">
-            <h3>חזרה לזאקופנה</h3>
-            <p>נסיעה חזרה לדירה בזאקופנה לסיום יום מלא בטבע, היסטוריה ואדרנלין.</p>
-          </div>
-        </div>
-
-        <div class="day-route">
-          <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&origin=STACJA+NOSAL+Apartamenty,+Droga+Oswalda+Balzera+28,+34-500+Zakopane&destination=Czorsztyn-Ski+Kluszkowce&waypoints=Parking+Dolina+Str%C4%85%C5%BCyska%7CZamek+Dunajec+w+Niedzicy" target="_blank">🧭 מסלול הניווט המלא ליום 4</a>
-        </div>
-      </div>
-    </details>
-
-    <!-- DAY 5 -->
-    <details class="day">
-      <summary>
-        <div class="day-num">5</div>
-        <div class="day-heading">
-          <div class="date">חמישי · 30.7</div>
-          <h2>עיר העכברים, מיני-זו, קרקוב וטיסה חזרה</h2>
-          <div class="subtitle">אטרקציה קסומה וחיות ללטף בזאקופנה, שופינג בקניון וטיסת חצות</div>
-        </div>
-        <div class="chevron">▾</div>
-      </summary>
-      <div class="day-body">
-
-        <div class="stop">
-          <div class="time">10:00</div>
-          <div class="content">
-            <h3>עיר העכברים (Myszogród)</h3>
-            <p>מתחם מקורה קסום במדרחוב קרופובקי עם מאות עכברים קטנים המתרוצצים בין כפרים מיניאטוריים ורכבות קטנות.</p>
-            <div class="tags"><span class="tag kids">אטרקציה מקורה</span></div>
-            <div class="linkrow">
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Myszogr%C3%B3d+Zakopane" target="_blank">📍 עיר העכברים במפה</a>
-              <a class="sitelink" href="https://zakoatrakcje.pl/en/atrakcja/mousehouse/" target="_blank">🎫 כרטיסים למישוגרוד</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="stop">
-          <div class="time">11:00</div>
-          <div class="content">
-            <h3>Tatrzańskie Mini Zoo</h3>
-            <p>ביקור קליל ואינטראקטיבי בגן החיות הקטן — הזדמנות מצוינת לילדים להאכיל וללטף אלפקות, עזים וארנבים, לפני שיוצאים לדרך.</p>
-            <div class="tags"><span class="tag kids">האכלת בעלי חיים</span></div>
-            <div class="linkrow">
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Tatrza%C5%84skie+Mini+Zoo" target="_blank">📍 גן החיות במפה</a>
-              <a class="sitelink" href="https://www.zakopane.pl/en/tourist-area/tourism/tourist-attractions/mini-zoo" target="_blank">🎫 אתר גן החיות</a>
-            </div>
-            <div class="note">🕐 שעות פתיחה: 9:00–17:00.</div>
-          </div>
-        </div>
-
-        <div class="stop">
-          <div class="time">12:30</div>
-          <div class="content">
-            <h3>פיקניק אחרון ונסיעה לקרקוב</h3>
-            <p>פיקניק צהריים כשר אחרון בזאקופנה, איסוף המזוודות ונסיעה לכיוון קרקוב.</p>
-            <div class="tags"><span class="tag kosher">פיקניק כשר</span></div>
-          </div>
-        </div>
-
-        <div class="stop">
-          <div class="time">15:00</div>
-          <div class="content">
-            <h3>Galeria Krakowska</h3>
-            <p>קניון גדול במרכז קרקוב — זמן שופינג חופשי ורגוע להורים, ובמקביל: משחקיית ג'ימבורי בתוך הקניון (Sala Zabaw Kulkowo), או מרכז המדע והחושים WOMAI, דקה הליכה מהקניון, עם חול קסמים אינטראקטיבי ומיצגי אור.</p>
-            <div class="tags"><span class="tag kids">משחקייה</span></div>
-            <div class="linkrow">
-              <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Galeria+Krakowska" target="_blank">📍 הקניון במפה</a>
-              <a class="sitelink" href="https://www.galeriakrakowska.pl/" target="_blank">🎫 אתר הקניון</a>
-              <a class="sitelink" href="https://kulkowo.com/krakow/" target="_blank">🎫 משחקיית Kulkowo</a>
-              <a class="sitelink" href="https://womai.pl/" target="_blank">🎫 מרכז WOMAI וכרטיסים</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="stop">
-          <div class="time">20:30</div>
-          <div class="content">
-            <h3>שדה התעופה קרקוב</h3>
-            <p>נסיעה קצרה לשדה התעופה, החזרת הרכב השכור וצ'ק-אין לטיסת החצות (23:55).</p>
-            <div class="tags"><span class="tag water">✈️ LO2111</span></div>
-            <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Krak%C3%B3w+Balice+Airport" target="_blank">📍 שדה התעופה במפה</a>
-          </div>
-        </div>
-
-        <div class="day-route">
-          <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&origin=Zakopane&destination=Mi%C4%99dzynarodowy+Port+Lotniczy+im.+Jana+Paw%C5%82a+II+Krak%C3%B3w-Balice&waypoints=Galeria+Krakowska" target="_blank">🧭 מסלול הניווט המלא ליום 5</a>
-        </div>
-      </div>
-    </details>
-
-  </div>
+<div class="days">
+<!-- DAY 1 -->
+<details class="day" open="">
+<summary>
+<div class="day-num">1</div>
+<div class="day-heading">
+<div class="date">ראשון · 26.7</div>
+<h2>נחיתה, זאקופנה וגובלובקה</h2>
+<div class="subtitle">פארק עירוני, פוניקולר ופארק חבלים על ההר</div>
 </div>
+<div class="chevron">▾</div>
+</summary>
+<div class="day-body">
+<details class="stop"><summary class="stop-summary"><span class="time">08:30</span><span class="stop-title">נחיתה בקרקוב</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
 
+<p>איסוף הרכב השכור ונסיעה דרומה לכיוון זאקופנה (כשעה וחצי נסיעה).</p>
+<div class="tags"><span class="tag hike">נסיעה</span><span class="tag water">✈️ LO2112</span></div>
+</div></details>
+<details class="stop"><summary class="stop-summary"><span class="time">צהריים</span><span class="stop-title">פיקניק ב-Równia Krupowa</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>מדשאות רחבות במרכז זאקופנה, מול נוף ההרים — מושלם לפיקניק כשר ראשון ולשחרר קצת אנרגיה אחרי הטיסה.</p>
+<div class="tags"><span class="tag kosher">פיקניק כשר</span><span class="tag kids">מתאים לילדים</span></div>
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%B3wnia+Krupowa+Zakopane" target="_blank">📍 פתיחת מיקום במפה</a>
+</div></details>
+<details class="stop"><summary class="stop-summary"><span class="time">אחה"צ</span><span class="stop-title">הר גובלובקה (Gubałówka)</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>עולים בפוניקולר (רכבל קרונית) אל הפסגה. שם מחכים פארק חבלים מותאם לילדים ומגלשת הרים (Zjeżdżalnia Grawitacyjna) חווייתית.</p>
+<div class="tags"><span class="tag kids">פארק חבלים</span><span class="tag kids">מגלשה</span></div>
+<div class="linkrow">
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Guba%C5%82%C3%B3wka+PKL+Stacja+Dolna" target="_blank">📍 תחנת הפוניקולר במפה</a>
+<a class="sitelink" href="https://www.pkl.pl/gubalowka/gubalowka.html" target="_blank">🎫 אתר הפוניקולר וכרטיסים</a>
+<a class="sitelink" href="https://park-przygody-gubalowka.pl/" target="_blank">🎫 אתר פארק החבלים</a>
+</div>
+<div class="note">🕐 שעות פתיחה: בחודשי הקיץ הפארק פתוח 10:00–18:00.</div>
+</div></details>
+<details class="stop"><summary class="stop-summary"><span class="time">ערב</span><span class="stop-title">מדרחוב קרופובקי</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>טיול רגלי קליל ברחוב התוסס והמרכזי של זאקופנה — דוכנים, אוסקיפקי (הגבינה המקומית) ואווירת הרים.</p>
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Krup%C3%B3wki+Zakopane" target="_blank">📍 קרופובקי במפה</a>
+</div></details>
+<div class="day-route">
+<a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;origin=Mi%C4%99dzynarodowy+Port+Lotniczy+im.+Jana+Paw%C5%82a+II+Krak%C3%B3w-Balice&amp;destination=Guba%C5%82%C3%B3wka+PKL+-+Stacja+Dolna" target="_blank">🧭 מסלול הניווט המלא ליום 1</a>
+</div>
+</div>
+</details>
+<!-- DAY 2 -->
+<details class="day">
+<summary>
+<div class="day-num">2</div>
+<div class="day-heading">
+<div class="date">שני · 27.7</div>
+<h2>הרפתקה בבכלדקה ושייט בדונאייץ</h2>
+<div class="subtitle">פארק יער בסלובקיה, שביל צמרות ושייט רפסודות בקניון הנהר</div>
+</div>
+<div class="chevron">▾</div>
+</summary>
+<div class="day-body">
+<details class="stop"><summary class="stop-summary"><span class="time">בוקר</span><span class="stop-title">Bachledka — ממלכת היער</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>נסיעה קצרה לסלובקיה, עלייה ברכבל (Gondola) ישירות לפסגה. שם, בכרטיס משולב אחד: פארק משחקי עץ ענק ביער עם טרמפולינות, מגלשות ומתקני טיפוס — ושביל צמרות עצים פנורמי (Treetop Walk) עם רשת הליכה מאובטחת מעל התהום.</p>
+<div class="tags"><span class="tag kids">פארק יער</span><span class="tag hike">שביל צמרות</span></div>
+<div class="linkrow">
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Bachledka+Ski+%26+Sun" target="_blank">📍 תחנת הרכבל במפה</a>
+<a class="sitelink" href="https://bachledka.sk/" target="_blank">🎫 אתר Bachledka וכרטיסים</a>
+</div>
+<div class="note">🥪 במתחם המון פינות מוצלות וספסלים — מקום נהדר לפיקניק כשר מהבית.</div>
+<div class="note">🕐 שעות פתיחה: כל יום 9:00–18:00.</div>
+</div></details>
+<details class="stop"><summary class="stop-summary"><span class="time">אחה"צ</span><span class="stop-title">שייט רפסודות ב-Pltníctvo Červený Kláštor</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>נסיעה ל-Červený Kláštor שבגבול הסלובקי-פולני, לשייט מסורתי ברפסודות עץ לאורך קניון נהר הדונאייץ — חוויה נופית ורגועה שמתאימה מצוין לילדים.</p>
+<div class="tags"><span class="tag water">שייט ברפסודות</span><span class="tag kids">מתאים לילדים</span></div>
+<div class="linkrow">
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Pltn%C3%ADctvo+%C4%8Cerven%C3%BD+Kl%C3%A1%C5%A1tor" target="_blank">📍 תחנת השייט במפה</a>
+<a class="sitelink" href="https://www.pltnictvo.eu/" target="_blank">🎫 אתר השייט וכרטיסים</a>
+</div>
+<div class="note">🕐 שעות פתיחה: כל יום 8:00–18:00.</div>
+</div></details>
+<div class="day-route">
+<a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;origin=Zakopane&amp;destination=Pltn%C3%ADctvo+%C4%8Cerven%C3%BD+Kl%C3%A1%C5%A1tor&amp;waypoints=Treetop+Walk+Bachledka" target="_blank">🧭 מסלול הניווט המלא ליום 2</a>
+</div>
+</div>
+</details>
+<!-- DAY 3 -->
+<details class="day">
+<summary>
+<div class="day-num">3</div>
+<div class="day-heading">
+<div class="date">שלישי · 28.7</div>
+<h2>מורסקיה אוקו ותרמה בניה</h2>
+<div class="subtitle">האגם המרהיב ביותר בטטרה + מרחצאות חמים לסיום</div>
+</div>
+<div class="chevron">▾</div>
+</summary>
+<div class="day-body">
+<div class="note" style="margin-bottom:14px">⚠️ חובה להזמין חניה מראש באינטרנט לחניון Palenica Białczańska — זה יום שדורש יציאה מוקדמת.</div>
+<details class="stop"><summary class="stop-summary"><span class="time">בוקר</span><span class="stop-title">מורסקיה אוקו (Morskie Oko)</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>מהחניון עולים ויורדים בכרכרות סוסים לכיוון האגם. מהתחנה האחרונה של הכרכרות נותרת הליכה קלה של כ-20 דקות עד למים הצלולים והמרהיבים.</p>
+<div class="tags"><span class="tag hike">כרכרות + הליכה קלה</span><span class="tag kosher">פיקניק כשר</span></div>
+<div class="linkrow">
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Morskie+Oko" target="_blank">📍 מורסקיה אוקו במפה</a>
+<a class="sitelink" href="https://tpn.gov.pl/parkingi-morskie-oko" target="_blank">🎫 הזמנת חניה מראש (TPN)</a>
+</div>
+<div class="note">🥪 פיקניק כשר מהפנט מסביב לאגם, מול המים וההרים הנישאים.</div>
+</div></details>
+<details class="stop"><summary class="stop-summary"><span class="time">אחה"צ-ערב</span><span class="stop-title">Terma Bania</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>מרחצאות חמים בביאלקה טטרזנסקה — מתחם מים ענק וחמים עם מגלשות, בריכות גלים ואזורי משחק ייעודיים לילדים. סגירה מושלמת ומרגיעה ליום מאתגר.</p>
+<div class="tags"><span class="tag water">בריכות מים חמים</span><span class="tag kids">מתאים לילדים</span></div>
+<div class="linkrow">
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Terma+Bania+Bia%C5%82ka+Tatrza%C5%84ska" target="_blank">📍 Terma Bania במפה</a>
+<a class="sitelink" href="https://www.termabania.pl/kup-bilet" target="_blank">🎫 אתר Terma Bania וכרטיסים</a>
+</div>
+<div class="note">🕐 שעות פתיחה: כל יום 9:00–22:00.</div>
+</div></details>
+<div class="day-route">
+<a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;origin=Zakopane&amp;destination=Terma+Bania&amp;waypoints=Morskie+Oko" target="_blank">🧭 מסלול הניווט המלא ליום 3</a>
+</div>
+</div>
+</details>
+<!-- DAY 4 -->
+<details class="day">
+<summary>
+<div class="day-num">4</div>
+<div class="day-heading">
+<div class="date">רביעי · 29.7</div>
+<h2>עמק סטרוז'יסקה, טירת ניידזיצה ומגלשות הרים</h2>
+<div class="subtitle">טבע קליל בבוקר, טירה מהמאה ה-14 בצהריים, אדרנלין אחה"צ</div>
+</div>
+<div class="chevron">▾</div>
+</summary>
+<div class="day-body">
+<details class="stop"><summary class="stop-summary"><span class="time">09:00</span><span class="stop-title">עמק סטרוז'יסקה (Dolina Strążyska)</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>יציאה מהדירה לסיור רגלי קל ומוצל לצד נחל זורם, כ-2 ק"מ לכל כיוון בהליכה נינוחה ושטוחה. מסתיים בקרחת יער פתוחה ויפהפייה עם שולחנות עץ מול מצוק ההר — מקום אידיאלי לפיקניק.</p>
+<div class="tags"><span class="tag hike">2 ק"מ, קל ושטוח</span><span class="tag kosher">פיקניק כשר</span></div>
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Parking+Dolina+Str%C4%85%C5%BCyska" target="_blank">📍 חניון עמק סטרוז'יסקה במפה</a>
+</div></details>
+<details class="stop"><summary class="stop-summary"><span class="time">12:30</span><span class="stop-title">טירת ניידזיצה (Zamek Dunajec w Niedzicy)</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>נסיעה קצרה (כ-50 דקות) אל טירה גותית ציורית ומרשימה מהמאה ה-14, החולשת על אגם צ'ורשטין. סיור בחדרי הטירה, תצוגת כלי נשק ואולמות עתיקים, ותצפית מרהיבה על האגם והסכר מהחומות העליונות — כולל אגדת אוצר האינקה המפורסמת של הטירה.</p>
+<div class="tags"><span class="tag kids">סיור טירה</span><span class="tag hike">תצפית על האגם</span></div>
+<div class="linkrow">
+<a class="maplink" href="https://maps.google.com/?cid=3442297998720100877" target="_blank">📍 טירת ניידזיצה במפה</a>
+<a class="sitelink" href="https://zamekniedzica.pl/museums-opening-hours-and-ticket-prices.html" target="_blank">🎫 כרטיסים לטירה</a>
+</div>
+<div class="note">🕐 שעות פתיחה: 1 במאי – 30 בספטמבר, כל יום 9:00–19:00. הקופה פתוחה עד 18:20, כניסה מודרכת אחרונה ב-18:00, כניסה עצמאית מודרכת עד 18:20.</div>
+</div></details>
+<details class="stop"><summary class="stop-summary"><span class="time">15:30</span><span class="stop-title">מגלשות הרים בקלושקובצה</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>נסיעה קצרה (כ-10–15 דקות) מסביב לאגם, למגלשות ההרים המהירות (Czorsztyn-Ski Kluszkowce) — רכיבה משותפת של הורים וילדים במזחלות מהירות במורד ההר, מול נוף האגם.</p>
+<div class="tags"><span class="tag kids">מגלשת הרים</span></div>
+<div class="linkrow">
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Czorsztyn-Ski+Kluszkowce" target="_blank">📍 מגלשות הרים במפה</a>
+<a class="sitelink" href="https://www.czorsztyn-ski.com.pl/atrakcje-letnie/tor-saneczkowy" target="_blank">🎫 אתר מגלשות ההרים</a>
+</div>
+<div class="note">🕐 שעות פתיחה: כל יום 10:00–18:00.</div>
+</div></details>
+<details class="stop"><summary class="stop-summary"><span class="time">ערב</span><span class="stop-title">חזרה לזאקופנה</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>נסיעה חזרה לדירה בזאקופנה לסיום יום מלא בטבע, היסטוריה ואדרנלין.</p>
+</div></details>
+<div class="day-route">
+<a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;origin=STACJA+NOSAL+Apartamenty,+Droga+Oswalda+Balzera+28,+34-500+Zakopane&amp;destination=Czorsztyn-Ski+Kluszkowce&amp;waypoints=Parking+Dolina+Str%C4%85%C5%BCyska%7CZamek+Dunajec+w+Niedzicy" target="_blank">🧭 מסלול הניווט המלא ליום 4</a>
+</div>
+</div>
+</details>
+<!-- DAY 5 -->
+<details class="day">
+<summary>
+<div class="day-num">5</div>
+<div class="day-heading">
+<div class="date">חמישי · 30.7</div>
+<h2>עיר העכברים, מיני-זו, קרקוב וטיסה חזרה</h2>
+<div class="subtitle">אטרקציה קסומה וחיות ללטף בזאקופנה, שופינג בקניון וטיסת חצות</div>
+</div>
+<div class="chevron">▾</div>
+</summary>
+<div class="day-body">
+<details class="stop"><summary class="stop-summary"><span class="time">10:00</span><span class="stop-title">עיר העכברים (Myszogród)</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>מתחם מקורה קסום במדרחוב קרופובקי עם מאות עכברים קטנים המתרוצצים בין כפרים מיניאטוריים ורכבות קטנות.</p>
+<div class="tags"><span class="tag kids">אטרקציה מקורה</span></div>
+<div class="linkrow">
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Myszogr%C3%B3d+Zakopane" target="_blank">📍 עיר העכברים במפה</a>
+<a class="sitelink" href="https://zakoatrakcje.pl/en/atrakcja/mousehouse/" target="_blank">🎫 כרטיסים למישוגרוד</a>
+</div>
+</div></details>
+<details class="stop"><summary class="stop-summary"><span class="time">11:00</span><span class="stop-title">Tatrzańskie Mini Zoo</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>ביקור קליל ואינטראקטיבי בגן החיות הקטן — הזדמנות מצוינת לילדים להאכיל וללטף אלפקות, עזים וארנבים, לפני שיוצאים לדרך.</p>
+<div class="tags"><span class="tag kids">האכלת בעלי חיים</span></div>
+<div class="linkrow">
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Tatrza%C5%84skie+Mini+Zoo" target="_blank">📍 גן החיות במפה</a>
+<a class="sitelink" href="https://www.zakopane.pl/en/tourist-area/tourism/tourist-attractions/mini-zoo" target="_blank">🎫 אתר גן החיות</a>
+</div>
+<div class="note">🕐 שעות פתיחה: 9:00–17:00.</div>
+</div></details>
+<details class="stop"><summary class="stop-summary"><span class="time">12:30</span><span class="stop-title">פיקניק אחרון ונסיעה לקרקוב</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>פיקניק צהריים כשר אחרון בזאקופנה, איסוף המזוודות ונסיעה לכיוון קרקוב.</p>
+<div class="tags"><span class="tag kosher">פיקניק כשר</span></div>
+</div></details>
+<details class="stop"><summary class="stop-summary"><span class="time">15:00</span><span class="stop-title">Galeria Krakowska</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>קניון גדול במרכז קרקוב — זמן שופינג חופשי ורגוע להורים, ובמקביל: משחקיית ג'ימבורי בתוך הקניון (Sala Zabaw Kulkowo), או מרכז המדע והחושים WOMAI, דקה הליכה מהקניון, עם חול קסמים אינטראקטיבי ומיצגי אור.</p>
+<div class="tags"><span class="tag kids">משחקייה</span></div>
+<div class="linkrow">
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Galeria+Krakowska" target="_blank">📍 הקניון במפה</a>
+<a class="sitelink" href="https://www.galeriakrakowska.pl/" target="_blank">🎫 אתר הקניון</a>
+<a class="sitelink" href="https://kulkowo.com/krakow/" target="_blank">🎫 משחקיית Kulkowo</a>
+<a class="sitelink" href="https://womai.pl/" target="_blank">🎫 מרכז WOMAI וכרטיסים</a>
+</div>
+</div></details>
+<details class="stop"><summary class="stop-summary"><span class="time">20:30</span><span class="stop-title">שדה התעופה קרקוב</span><span class="stop-chevron">▾</span></summary><div class="stop-body">
+
+<p>נסיעה קצרה לשדה התעופה, החזרת הרכב השכור וצ'ק-אין לטיסת החצות (23:55).</p>
+<div class="tags"><span class="tag water">✈️ LO2111</span></div>
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Krak%C3%B3w+Balice+Airport" target="_blank">📍 שדה התעופה במפה</a>
+</div></details>
+<div class="day-route">
+<a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;origin=Zakopane&amp;destination=Mi%C4%99dzynarodowy+Port+Lotniczy+im.+Jana+Paw%C5%82a+II+Krak%C3%B3w-Balice&amp;waypoints=Galeria+Krakowska" target="_blank">🧭 מסלול הניווט המלא ליום 5</a>
+</div>
+</div>
+</details>
+</div>
+</div>
 <div class="zigzag sun"></div>
-
 <footer>
-  <div class="display">נסיעה טובה! 🏔️</div>
-  <p>שתהיה לכם נסיעה משפחתית מופלאה ומלאת חוויות בהרי הטטרה — עם הרבה טבע, מים, ופיקניקים כשרים בדרך.</p>
+<div class="display">נסיעה טובה! 🏔️</div>
+<p>שתהיה לכם נסיעה משפחתית מופלאה ומלאת חוויות בהרי הטטרה — עם הרבה טבע, מים, ופיקניקים כשרים בדרך.</p>
 </footer>
-
 </body>
 </html>
